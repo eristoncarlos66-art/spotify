@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Anny ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="cover" class="cover-overlay">
+        <div class="top-bar">
+            <span class="close-x">✕</span>
+            <span class="wrapped-tag">Wrapped</span>
+        </div>
+        
+        <div class="cover-content">
+            <h1>Ton separou um<br><span class="highlight">presente</span> especial!</h1>
+            <p>Um momento único feito com carinho para celebrar a jornada de vocês</p>
+            <button id="open-btn" class="main-button">Abrir Presente</button>
+        </div>
+    </div>
+
+    <div id="main-content" class="spotify-container" style="display: none;">
+        <header>
+            <p>“nossa história” na Busca</p>
+        </header>
+
+        <main>
+            <div class="album-art" id="photo-container">
+                <img src="foto.jpg" id="album-img" alt="Ton e Anny">
+            </div>
+
+            <div class="track-info">
+                <h1>Seu Astral - Ao Vivo</h1>
+                <p>Ton & Anny</p>
+            </div>
+
+            <div class="player-controls">
+                <audio id="musica" src="musica.mp3"></audio>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="time-display">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+                
+                <div class="player-buttons">
+                    <button class="secondary-btn">🔀</button>
+                    <button class="secondary-btn" id="prev-btn">⏮</button>
+                    <button class="play-btn" id="playPause">▶</button>
+                    <button class="secondary-btn" id="next-btn">⏭</button>
+                    <button class="secondary-btn">🔁</button>
+                </div>
+            </div>
+
+            <hr class="separator">
+
+            <section class="counter-section">
+                <h2>Nosso primeiro date</h2>
+                <div class="counter-grid">
+                    <div class="counter-item"><span id="years">0</span><p>Anos</p></div>
+                    <div class="counter-item"><span id="months">0</span><p>Meses</p></div>
+                    <div class="counter-item"><span id="days">0</span><p>Dias</p></div>
+                    <div class="counter-item"><span id="hours">0</span><p>Horas</p></div>
+                    <div class="counter-item"><span id="minutes">0</span><p>Minutos</p></div>
+                    <div class="counter-item"><span id="seconds">0</span><p>Segundos</p></div>
+                </div>
+                
+                <p class="equivalence-text">
+                    Isso equivale a mais de <span id="total-hours-only">0</span> horas de muito amor! ❤️
+                </p>
+                <p class="since-text">Desde 15/12/2025 às 19:00</p>
+            </section>
+
+            <section class="message-card">
+                <h3>Mensagem Especial</h3>
+                <div class="lyrics-container">
+                    <p class="lyrics-text">
+                        Anny, meu amor, cada segundo desde o nosso primeiro date tem sido incrível pra mim. Desde aquele dia eu já senti que você era diferente, que tinha algo em você que ia mudar tudo.<br><br>
+                        Você virou meu melhor astral de verdade, a pessoa que eu penso quando acordo e antes de dormir. Gosto de tudo em você, do seu jeito, das suas manias, do seu sorriso… até das coisas mais simples.<br><br>
+                        Mesmo nos dias que a gente não conversa tanto, você continua sendo a pessoa mais importante pra mim, e nada muda isso.<br><br>
+                        Eu sou muito feliz por ter você na minha vida, e esses 100 dias são só o começo de tudo que eu ainda quero viver com você… Quero viver muitos momentos, criar muitas lembranças e continuar do seu lado.<br><br>
+                        Você me faz querer ser melhor a cada dia, e eu só quero continuar te fazendo feliz também.
+                        Esperei a vida inteira por alguém como você.<br>
+                        Por isso, nunca duvide: eu não vou embora.<br>
+                        Nem hoje, nem amanhã, nem em nenhum dos dias que ainda nos esperam.<br><br>
+                        Você não é um desejo que passou.<br>
+                        É a realidade mais bonita que me aconteceu.<br>
+                        É o que ficou quando tudo fez sentido, o que permanece quando o mundo silencia.<br><br>
+                        Eu não imagino caminhos onde você não esteja, nem futuros que não saibam o seu nome.<br>
+                        Porque amar você não é tentativa, é decisão.
+                        E eu escolho ficar.<br><br>
+                        EU TE AMO MUITO 🤍
+                    </p>
+                </div>
+                <button class="btn-msg">Deslize para ler tudo ↑</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const cover = document.getElementById('cover');
+        const mainContent = document.getElementById('main-content');
+        const openBtn = document.getElementById('open-btn');
+        const music = document.getElementById('musica');
+        const playBtn = document.getElementById('playPause');
+        const albumImg = document.getElementById('album-img');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+
+        // TROCA DE FOTOS (FOTO.JPG E FOTO2.JPG)
+        const fotos = ["foto.jpg", "foto2.jpg"];
+        let fotoAtual = 0;
+
+        function trocarFoto(direcao) {
+            albumImg.classList.add(direcao === 'next' ? 'slide-out-left' : 'slide-out-right');
+            setTimeout(() => {
+                if (direcao === 'next') fotoAtual = (fotoAtual + 1) % fotos.length;
+                else fotoAtual = (fotoAtual - 1 + fotos.length) % fotos.length;
+                
+                albumImg.src = fotos[fotoAtual];
+                albumImg.className = (direcao === 'next' ? 'slide-in-right' : 'slide-in-left');
+                setTimeout(() => { albumImg.className = ''; }, 400);
+            }, 300);
+        }
+
+        nextBtn.addEventListener('click', () => trocarFoto('next'));
+        prevBtn.addEventListener('click', () => trocarFoto('prev'));
+
+        // CONTADOR
+        const startDate = new Date("2025-12-15T19:00:00");
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+            const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('years').innerText = Math.floor(totalDays / 365);
+            document.getElementById('months').innerText = Math.floor((totalDays % 365) / 30);
+            document.getElementById('days').innerText = Math.floor((totalDays % 365) % 30);
+            document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            document.getElementById('minutes').innerText = Math.floor((diff / 1000 / 60) % 60);
+            document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60);
+            document.getElementById('total-hours-only').innerText = Math.floor(diff / (1000 * 60 * 60)).toLocaleString('pt-BR');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // PLAYER
+        openBtn.addEventListener('click', () => {
+            cover.style.display = 'none';
+            mainContent.style.display = 'block';
+            music.play();
+            playBtn.innerText = "||"; 
+        });
+
+        playBtn.addEventListener('click', () => {
+            if (music.paused) { music.play(); playBtn.innerText = "||"; }
+            else { music.pause(); playBtn.innerText = "▶"; }
+        });
+
+        music.addEventListener('timeupdate', () => {
+            const progress = (music.currentTime / music.duration) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            let m = Math.floor(music.currentTime / 60);
+            let s = Math.floor(music.currentTime % 60);
+            document.getElementById('current-time').innerText = `${m}:${s < 10 ? '0' + s : s}`;
+        });
+    </script>
+</body>
+</html>
